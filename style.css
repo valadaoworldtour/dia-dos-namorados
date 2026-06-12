@@ -1,0 +1,510 @@
+:root {
+    --bg-color: #ffe6e6;
+    --text-color: #4a0018;
+    --accent-color: #ff4d4d;
+    --envelope-color: #ffb3b3;
+    --envelope-dark: #ff9999;
+    --white: #ffffff;
+    --font-title: 'Dancing Script', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* ================= CORAÇÕES ANIMADOS NO FUNDO ================= */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -10vh;
+    color: var(--accent-color);
+    font-size: 20px;
+    animation: fall linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ================= BOTÃO DE MÚSICA ================= */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--accent-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+}
+
+.music-btn.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(255, 77, 77, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+
+/* ================= SEÇÕES COMUNS ================= */
+.section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 40px;
+}
+
+/* ================= HERO ================= */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero .title {
+    font-family: var(--font-title);
+    font-size: 4.5rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    animation: fadeInDown 1.5s ease;
+}
+
+.hero .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    animation: fadeInUp 1.5s ease 0.5s both;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    font-size: 2rem;
+    color: var(--accent-color);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= ENVELOPE INTERATIVO ================= */
+.letter-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.envelope-wrapper {
+    position: relative;
+    margin-top: 50px;
+}
+
+.envelope-instructions {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: var(--envelope-color);
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope .front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.envelope .flap {
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid var(--envelope-dark);
+    transform-origin: top;
+    transition: transform 0.5s 0.5s ease;
+}
+
+.envelope .pocket {
+    border-left: 150px solid var(--envelope-color);
+    border-right: 150px solid var(--envelope-color);
+    border-bottom: 100px solid var(--envelope-color);
+    border-top: 100px solid transparent;
+    bottom: 0;
+}
+
+.letter {
+    position: absolute;
+    background-color: #fffaf0;
+    width: 280px;
+    height: 180px;
+    bottom: 10px;
+    left: 10px;
+    transition: transform 0.5s ease, height 0.5s ease, z-index 0.5s;
+    z-index: 2;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.letter .words {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    text-align: left;
+}
+
+.letter .line1 { font-family: var(--font-title); font-size: 1.5rem; color: var(--accent-color); margin-bottom: 10px; }
+.letter .line4 { font-family: var(--font-title); font-size: 1.2rem; text-align: right; margin-top: 10px;}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-220px);
+    height: 420px;
+    transition: transform 0.5s 0.5s ease, height 0.5s 0.5s ease;
+    z-index: 4;
+}
+
+/* ================= GALERIA POLAROID ================= */
+.polaroid-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 10px 10px 20px 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, z-index 0.3s;
+    width: 250px;
+    cursor: pointer;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid .caption {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: 15px;
+    color: #333;
+}
+
+/* Efeitos de espalhamento estilo mesa */
+.polaroid:nth-child(even) { transform: rotate(5deg); }
+.polaroid:nth-child(odd) { transform: rotate(-5deg); }
+.polaroid:nth-child(3n) { transform: rotate(2deg); }
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ================= LINHA DO TEMPO (TIMELINE) ================= */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Linha central */
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: var(--accent-color);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+}
+
+.timeline-item.left { left: 0; }
+.timeline-item.right { left: 50%; }
+
+/* Bolinha na linha */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: -10px;
+    background-color: var(--white);
+    border: 4px solid var(--accent-color);
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item.right::after {
+    left: -10px;
+}
+
+.timeline-content {
+    padding: 20px;
+    background-color: var(--white);
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.timeline-content h3 {
+    font-family: var(--font-title);
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.timeline-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.timeline-content .date {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-top: 50px;
+}
+
+/* ================= MOTIVOS PARA AMAR ================= */
+.reasons-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.reason-card {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.reason-card:hover {
+    transform: translateY(-5px);
+}
+
+.reason-card i {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.reason-card p {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+/* ================= CITAÇÃO ================= */
+.quote-section {
+    background-color: var(--envelope-color);
+    padding: 60px 20px;
+    margin: 40px 0;
+}
+
+.quote-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quote-icon {
+    font-size: 3rem;
+    color: var(--white);
+    opacity: 0.5;
+    margin-bottom: 20px;
+}
+
+.quote-section blockquote {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.quote-author {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ================= SURPRESA ================= */
+.surprise-section {
+    margin: 60px 0;
+}
+
+.btn-surprise {
+    background-color: var(--accent-color);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+    transition: all 0.3s;
+}
+
+.btn-surprise:hover {
+    background-color: #e60000;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+#surprise-message {
+    margin-top: 30px;
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s ease;
+}
+
+#surprise-message h3 {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+#surprise-message p {
+    font-size: 1.1rem;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media screen and (max-width: 768px) {
+    .hero .title { font-size: 3rem; }
+    
+    .timeline::after { left: 31px; }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    
+    .timeline-item.right { left: 0%; }
+    
+    .timeline-item.left::after, 
+    .timeline-item.right::after {
+        left: 21px;
+    }
+}

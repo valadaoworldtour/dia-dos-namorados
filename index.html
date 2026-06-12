@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Nosso CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONTAINER DE CORAÇÕES ANIMADOS (Javascript preenche isso) -->
+    <div id="hearts-container"></div>
+
+    <!-- CONTROLE DE MÚSICA -->
+    <button id="music-btn" class="music-btn">
+        <i class="fas fa-play"></i>
+    </button>
+    <audio id="bg-music" loop>
+        <source src="audio/Jorge_Mateus_-_Pra_Sempre_Com_Voc_(mp3.pm).mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <!-- CABEÇALHO / HERO -->
+    <header class="hero">
+        <h1 class="title">Feliz Dia dos Namorados!</h1>
+        <p class="subtitle">Role para baixo para ver uma surpresa especial...</p>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- SEÇÃO DA CARTA INTERATIVA -->
+    <section class="section letter-section" id="carta">
+        <h2 class="section-title">Uma carta para você...</h2>
+        
+        <div class="envelope-wrapper">
+            <div id="envelope" class="envelope close">
+                <div class="front flap"></div>
+                <div class="front pocket"></div>
+                <div class="letter">
+                    <div class="words line1">Minha linda Índia,</div>
+                    <div class="words line2">
+                        <!-- ESCREVA SEU TEXTO AQUI -->
+                        Desde o primeiro instante, minha vida ganhou novas cores. Você é minha paz e meu refúgio, a mulher incrível que me faz querer ser melhor a cada dia. Cada sorriso seu, cada momento juntos, me confirma que encontrei o amor da minha vida. Obrigado por me escolher. Eu te amo muito, para sempre e além do que as palavras podem dizer.
+                    </div>
+                    <div class="words line3">Com todo o meu amor,</div>
+                    <div class="words line4">Maicon Junior ❤️</div>
+                </div>
+                <div class="hearts">
+                    <div class="heart a1"></div>
+                    <div class="heart a2"></div>
+                    <div class="heart a3"></div>
+                </div>
+            </div>
+            <div class="envelope-instructions">Clique no envelope para abrir</div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DA GALERIA POLAROID -->
+    <section class="section gallery-section" id="galeria">
+        <h2 class="section-title">Nossos Momentos</h2>
+        <div class="polaroid-gallery">
+            <!-- FOTO 1 -->
+            <div class="polaroid">
+                <!-- SUBSTITUA "foto1.jpg" pela sua foto -->
+                <img src="img/nossaprimeiraviagem.jpeg" alt="Nossa primeira viagem">
+                <div class="caption">Nossa primeira viagem ✈️</div>
+            </div>
+            <!-- FOTO 2 -->
+            <div class="polaroid">
+                 <!-- SUBSTITUA "foto2.jpg" pela sua foto -->
+                <img src="img/jantar.jpeg" alt="Aquele jantar incrível">
+                <div class="caption">Aquele jantar incrível 🍷</div>
+            </div>
+            <!-- FOTO 3 -->
+            <div class="polaroid">
+                 <!-- SUBSTITUA "foto3.jpg" pela sua foto -->
+                <img src="img/portoseguro.jpeg" alt="Só nós dois">
+                <div class="caption">Meu porto seguro ❤️</div>
+            </div>
+             <!-- FOTO 4 -->
+             <div class="polaroid">
+                <!-- SUBSTITUA "foto4.jpg" pela sua foto -->
+               <img src="img/risadasbobas.jpeg" alt="Rindo à toa">
+               <div class="caption">Nossas risadas bobas 😁</div>
+           </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO MOTIVOS PARA AMAR -->
+    <section class="section reasons-section" id="motivos">
+        <h2 class="section-title">Motivos Para Te Amar</h2>
+        <div class="reasons-list">
+            <div class="reason-card"><i class="fas fa-smile-beam"></i><p>Seu sorriso ilumina os meus dias mais escuros.</p></div>
+            <div class="reason-card"><i class="fas fa-hands-holding-heart"></i><p>O jeito carinhoso como você cuida de mim.</p></div>
+            <div class="reason-card"><i class="fas fa-star"></i><p>Sua luz, força e determinação em tudo que faz.</p></div>
+            <div class="reason-card"><i class="fas fa-home"></i><p>Você é a minha paz e o meu refúgio diário.</p></div>
+            <div class="reason-card"><i class="fas fa-infinity"></i><p>Você me faz sentir que uma vida inteira é pouco.</p></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CITAÇÃO -->
+    <section class="section quote-section">
+        <div class="quote-container">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <blockquote>"Se eu tivesse o poder de escolher de novo, eu te escolheria..."</blockquote>
+            <p class="quote-author">Pra sempre com você</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DA LINHA DO TEMPO (TIMELINE) -->
+    <section class="section timeline-section" id="historia">
+        <h2 class="section-title">Nossa História</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <h3>Como tudo começou...</h3>
+                    <p>Aquele dia em que nossos olhares se cruzaram e eu soube que minha vida iria mudar para sempre.</p>
+                    <span class="date">21/04/2026</span>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <h3>O Primeiro Beijo</h3>
+                    <p>O frio na barriga, a música tocando no fundo, e o momento mais mágico que já vivi.</p>
+                    <span class="date">26/04/2026</span>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <h3>O Pedido de Namoro</h3>
+                    <p>Eu estava tão nervoso(a), mas você sorriu e disse sim, fazendo de mim a pessoa mais feliz.</p>
+                    <span class="date">09/05/2026</span>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <h3>Para toda a vida...</h3>
+                    <p>E a nossa história continua sendo escrita, cada dia melhor que o outro. Eu amo você!</p>
+                    <span class="date">Hoje e Sempre</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO BOTÃO SURPRESA -->
+    <section class="section surprise-section" id="surpresa">
+        <button id="btn-surprise" class="btn-surprise">Clique se você me ama ❤️</button>
+        <div id="surprise-message" class="hidden">
+            <h3>Eu te amo infinito, minha Índia!</h3>
+            <p>Você é o amor da minha vida inteira.</p>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Feito com muito ❤️ e carinho especialmente para você.</p>
+    </footer>
+
+    <!-- Nosso Javascript -->
+    <script src="script.js"></script>
+</body>
+</html>
